@@ -1,0 +1,41 @@
+<style>
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 1.25rem;
+  }
+
+  .card h4 {
+    margin: 0 0 0.75rem;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .card p {
+    margin: 0;
+    color: #1e293b;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+</style>
+
+<div class="dashboard">
+  <div class="card">
+    <h4>Total Employess</h4>
+    <p>{{ totalEmployees() }}</p>
+  </div>
+  <div class="card">
+    <h4>Total Leaves</h4>
+    <p>{{ totalLeaves() }}</p>
+  </div>
+</div>
