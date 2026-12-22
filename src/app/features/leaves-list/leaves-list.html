@@ -1,0 +1,180 @@
+<style>
+  .leave-page {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 40px 24px;
+    color: #172033;
+    font-family: Arial, sans-serif;
+  }
+
+  .leave-header {
+    margin-bottom: 24px;
+  }
+
+  .leave-title {
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+
+  .leave-description {
+    margin: 0;
+    color: #64748b;
+  }
+
+  .leave-search {
+    margin-bottom: 16px;
+  }
+
+  .leave-search label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .leave-search input {
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: #172033;
+    font: inherit;
+  }
+
+  .leave-table-container {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  .leave-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .leave-table thead {
+    background: #f8fafc;
+  }
+
+  .leave-table th {
+    padding: 14px 20px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .leave-table tbody tr {
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .leave-table td {
+    padding: 16px 20px;
+  }
+
+  .leave-reason {
+    color: #64748b;
+  }
+
+  .leave-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .leave-status-approved {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .leave-status-pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .leave-action {
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  .leave-action-approved {
+    border-color: #bbf7d0;
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .leave-action-pending {
+    border-color: #fcd34d;
+    background: #fef3c7;
+    color: #92400e;
+  }
+</style>
+
+<main class="leave-page">
+  <header class="leave-header">
+    <h1 class="leave-title">Leave Requests</h1>
+    <p class="leave-description">Review employee leave requests and their current status.</p>
+  </header>
+
+  <div class="leave-search">
+    <label for="leave-search">Search leave requests</label>
+    <input
+      id="leave-search"
+      type="search"
+      [value]="search()"
+      (input)="search.set($event.target.value)"
+      placeholder="Search by employee, reason, or status"
+      aria-label="Search leave requests by employee, reason, or status"
+    />
+  </div>
+
+  <div class="leave-table-container">
+    <table class="leave-table">
+      <thead>
+        <tr>
+          <th scope="col">Employee</th>
+          <th scope="col">Reason</th>
+          <th scope="col">Status</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (list of filteredLeaves(); track list.id) {
+          <tr>
+            <td>{{ list.employee }}</td>
+            <td class="leave-reason">{{ list.reason }}</td>
+            <td>
+              <span class="leave-status leave-status-approved">{{
+                list.status ? 'Approved' : 'Pending'
+              }}</span>
+            </td>
+            <td>
+              <button
+                class="leave-action"
+                [class.leave-action-approved]="list.status"
+                [class.leave-action-pending]="!list.status"
+                (click)="toggleStatus(list)"
+                type="button"
+              >
+                {{ list.status ? 'Accepted' : 'Pending' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</main>

@@ -1,0 +1,169 @@
+<style>
+  h2 {
+    color: #1f2937;
+    margin-bottom: 1rem;
+  }
+
+  .employee-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .employee-form input {
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font: inherit;
+  }
+
+  button {
+    padding: 0.6rem 0.85rem;
+    border: 0;
+    border-radius: 0.375rem;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .submit-button,
+  .edit-button {
+    background: #2563eb;
+  }
+
+  .delete-button {
+    background: #dc2626;
+  }
+
+  .actions {
+    white-space: nowrap;
+  }
+
+  .actions button + button {
+    margin-left: 0.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  th {
+    color: #ffffff;
+    background: #2563eb;
+    font-weight: 600;
+  }
+
+  tr:hover td {
+    background: #eff6ff;
+  }
+
+  @media (max-width: 700px) {
+    .employee-form {
+      grid-template-columns: 1fr;
+    }
+
+    table {
+      font-size: 0.875rem;
+    }
+
+    th,
+    td {
+      padding: 0.6rem;
+    }
+  }
+</style>
+
+<h2>Employee List</h2>
+<!-- <form class="employee-form">
+  <input type="text" [value]="name()" (input)="name.set($event.target.value)" name="name" placeholder="Employee name" aria-label="Employee name" />
+  <input type="email" [value]="email()" (input)="email.set($event.target.value)" name="email" placeholder="Email address" aria-label="Email address" />
+  <input type="text" [value]="role()" (input)="role.set($event.target.value)" name="role" placeholder="Role" aria-label="Role" />
+  <input type="text" [value]="department()" (input)="department.set($event.target.value)" name="department" placeholder="Department" aria-label="Department" />
+  <button class="submit-button" (click)="submitForm()" type="button">{{ editingUpdateID() ? 'Update Employee' : 'Add Employee' }}</button>
+</form>   -->
+<form
+  class="employee-form"
+  [formGroup]="employeeForm"
+  (ngSubmit)="saveEmployee()"
+>
+  <input
+    type="text"
+    formControlName="name"
+    placeholder="Employee name"
+  />
+
+  <input
+    type="email"
+    formControlName="email"
+    placeholder="Email address"
+  />
+
+  <input
+    type="text"
+    formControlName="role"
+    placeholder="Role"
+  />
+
+  <input
+    type="text"
+    formControlName="department"
+    placeholder="Department"
+  />
+
+  <button class="submit-button" type="submit">
+    {{ editingUpdateID() !== null ? 'Update Employee' : 'Add Employee' }}
+  </button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Department</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (emp of employees(); track emp.id) {
+      <tr>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.role }}</td>
+        <td>{{ emp.department }}</td>
+        <td class="actions">
+          <button
+            class="edit-button"
+            (click)="editEmployee(emp)"
+            type="button"
+            aria-label="Edit employee"
+          >
+            Edit
+          </button>
+          <button
+            class="delete-button"
+            (click)="deleteEmp(emp)"
+            type="button"
+            aria-label="Delete employee"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
